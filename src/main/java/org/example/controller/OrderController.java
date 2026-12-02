@@ -21,20 +21,17 @@ public class OrderController {
         return null;
     }
 
-
     @GetMapping("/{id}")
     public ResponseEntity<OrderResponse> getOrderById(
         @AuthenticationPrincipal UserDetails user,
         @PathVariable Long id
     ) {
         return null;
-
     }
 
     @PostMapping
     public ResponseEntity<OrderResponse> createOrder(@AuthenticationPrincipal UserDetails user) {
         return null;
-
     }
 
     @PutMapping
