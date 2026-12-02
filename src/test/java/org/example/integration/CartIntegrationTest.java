@@ -24,6 +24,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.security.test.context.support.WithUserDetails;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.RequestBuilder;
@@ -103,12 +104,12 @@ public class CartIntegrationTest {
         );
         ProductEntity product1 = ProductEntity.builder()
             .name("Test product 1")
-            .price(new BigDecimal(100))
+            .price(new BigDecimal("11.90"))
             .category(category)
             .build();
         ProductEntity product2 = ProductEntity.builder()
             .name("Test product 2")
-            .price(new BigDecimal(100))
+            .price(new BigDecimal("50.99"))
             .category(category)
             .build();
         return List.of(productRepository.save(product1), productRepository.save(product2));
@@ -311,12 +312,6 @@ public class CartIntegrationTest {
         assertTrue(cartItemRepository.findCartEntitiesByUserIdAndProductId(user.getId(), productEntities.getFirst().getId()).isEmpty());
         assertTrue(cartItemRepository.findCartEntitiesByUserIdAndProductId(user.getId(), productEntities.getLast().getId()).isEmpty());
         assertEquals(0, cartItemRepository.findCartEntitiesByUserId(user.getId()).size());
-    }
-
-    @Test
-    @WithUserDetails
-    void checkCartPriceTest() {
-
     }
 
     @Test
