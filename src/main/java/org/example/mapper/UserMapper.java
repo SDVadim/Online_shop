@@ -18,9 +18,8 @@ public class UserMapper {
 
     public UserResponse toResponse(UserEntity entity) {
         return UserResponse.builder()
-            .id(entity.getId())
             .name(entity.getName())
-            .role(entity.getRole())
+            .email(entity.getEmail())
             .build();
     }
 }

@@ -51,9 +51,11 @@ export interface Order {
 }
 
 export interface Profile {
-  id: number
   name: string
-  role: Role
+  email: string
+  // Текущий GET /users/me роли не возвращает; поле оставлено опциональным для совместимости,
+  // если backend позднее начнёт её передавать.
+  role?: Role
 }
 
 export interface RegistrationInput {

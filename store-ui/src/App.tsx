@@ -504,7 +504,7 @@ function AuthScreen({ isDemo, loading, onLogin, onRegister }: { isDemo: boolean;
 
 function ProfileScreen({ profile, loading, onLogout, onCatalog }: { profile: Profile | null; loading: boolean; onLogout: () => void; onCatalog: () => void }) {
   if (!profile) return <section className="narrow-screen"><EmptyState title="Вы ещё не вошли" text="Профиль появляется после успешного входа в Spring Security." action="Открыть каталог" onAction={onCatalog} /></section>
-  return <section className="narrow-screen profile-screen"><p className="section-kicker">Профиль</p><h1>{profile.name}</h1><dl><div><dt>Идентификатор</dt><dd>{profile.id}</dd></div><div><dt>Роль</dt><dd>{profile.role === 'ADMIN' ? 'Администратор' : 'Покупатель'}</dd></div></dl><p className="profile-hint">Endpoint <code>/users/me</code> не возвращает e-mail, поэтому здесь намеренно показаны только реальные поля ответа.</p><button className="secondary-button" onClick={onLogout} disabled={loading}>{loading ? 'Выходим…' : 'Выйти из аккаунта'}</button></section>
+  return <section className="narrow-screen profile-screen"><p className="section-kicker">Профиль</p><h1>{profile.name}</h1><dl><div><dt>Электронная почта</dt><dd>{profile.email}</dd></div>{profile.role && <div><dt>Роль</dt><dd>{profile.role === 'ADMIN' ? 'Администратор' : 'Покупатель'}</dd></div>}</dl><button className="secondary-button" onClick={onLogout} disabled={loading}>{loading ? 'Выходим…' : 'Выйти из аккаунта'}</button></section>
 }
 
 function LoadingState({ label }: { label: string }) { return <div className="state-card loading-state"><span className="spinner" />{label}…</div> }

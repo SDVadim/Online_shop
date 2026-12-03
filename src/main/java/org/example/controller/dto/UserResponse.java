@@ -5,7 +5,6 @@ import org.example.repository.Entities.UserEntity;
 
 @Builder
 public record UserResponse(
-    Long id,
     String name,
-    UserEntity.UsersRole role
+    String email
 ) {}
