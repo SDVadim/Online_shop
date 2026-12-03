@@ -89,8 +89,8 @@ public class OrderService {
         orderItemEntities.forEach(orderItemEntity -> {
             orderItemEntity.setOrder(finalOrderEntity);
             savedOrderItems.add(orderItemsRepository.save(orderItemEntity));
-
         });
+        cartService.clearCart(email);
         return buildResponse(orderEntity, savedOrderItems);
     }
 
