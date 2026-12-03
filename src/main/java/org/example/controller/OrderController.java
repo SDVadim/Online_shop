@@ -49,11 +49,10 @@ public class OrderController {
 
     @PutMapping("/{id}")
     public ResponseEntity<Void> changeOrderStatus(
-        @AuthenticationPrincipal UserDetails user,
         @PathVariable Long id,
         @RequestParam OrderStatus orderStatus
     ) {
-        orderService.changeOrderStatus(user.getUsername(), id, orderStatus);
+        orderService.changeOrderStatus(id, orderStatus);
         return ResponseEntity.status(HttpStatus.OK).build();
     }
 }

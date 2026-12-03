@@ -1,6 +1,5 @@
 package org.example.service;
 
-import jakarta.transaction.TransactionScoped;
 import org.example.controller.dto.CategoryRequest;
 import org.example.controller.dto.CategoryResponse;
 import org.example.exception.CategoryNotEmptyException;

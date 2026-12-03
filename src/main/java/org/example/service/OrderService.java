@@ -7,7 +7,6 @@ import org.example.mapper.OrderMapper;
 import org.example.repository.Entities.CartItemEntity;
 import org.example.repository.Entities.OrderEntity;
 import org.example.repository.Entities.OrderEntity.OrderStatus;
-
 import org.example.repository.Entities.OrderItemEntity;
 import org.example.repository.Entities.UserEntity;
 import org.example.repository.OrderItemsRepository;
@@ -20,7 +19,6 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 
 @Service
@@ -89,8 +87,8 @@ public class OrderService {
         orderItemEntities.forEach(orderItemEntity -> {
             orderItemEntity.setOrder(finalOrderEntity);
             savedOrderItems.add(orderItemsRepository.save(orderItemEntity));
-
         });
+        cartService.clearCart(email);
         return buildResponse(orderEntity, savedOrderItems);
     }
 
@@ -120,10 +118,9 @@ public class OrderService {
         return buildResponse(orderEntity, orderItemEntities);
     }
 
-    public void changeOrderStatus(String email,Long orderId, OrderStatus orderStatus) {
-        UserEntity user = userRepository.findByEmailForCartUpdate(email).orElseThrow(() ->
-            new ResourceNotFoundException("User does not exist"));
-        OrderEntity orderEntity = ordersRepository.findByUserIdAndId(user.getId(), orderId).orElseThrow(
+    @Transactional
+    public void changeOrderStatus(Long orderId, OrderStatus orderStatus) {
+        OrderEntity orderEntity = ordersRepository.findById(orderId).orElseThrow(
             () -> new ResourceNotFoundException("Order does not exist")
         );
         orderEntity.setStatus(orderStatus);

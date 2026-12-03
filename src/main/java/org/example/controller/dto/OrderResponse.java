@@ -1,7 +1,6 @@
 package org.example.controller.dto;
 
 import lombok.Builder;
-import lombok.Setter;
 import org.example.repository.Entities.OrderEntity.OrderStatus;
 
 import java.math.BigDecimal;
