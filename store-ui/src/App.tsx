@@ -462,6 +462,7 @@ function CartScreen({ cart, products, loading, error, busyAction, isDemo, isSign
 
 function AuthScreen({ isDemo, loading, onLogin, onRegister }: { isDemo: boolean; loading: boolean; onLogin: (input: LoginInput) => Promise<void>; onRegister: (input: RegistrationInput) => Promise<void> }) {
   const [tab, setTab] = useState<'login' | 'register'>('login')
+  const [loginEmail, setLoginEmail] = useState('')
   const [fieldError, setFieldError] = useState<string | null>(null)
   const submitLogin = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault(); setFieldError(null)
@@ -472,9 +473,11 @@ function AuthScreen({ isDemo, loading, onLogin, onRegister }: { isDemo: boolean;
     event.preventDefault(); setFieldError(null)
     const data = new FormData(event.currentTarget)
     const password = String(data.get('password'))
+    const email = String(data.get('email'))
     if (password !== String(data.get('passwordConfirm'))) { setFieldError('Пароли не совпадают.'); return }
     try {
-      await onRegister({ name: String(data.get('name')), email: String(data.get('email')), password })
+      await onRegister({ name: String(data.get('name')), email, password })
+      setLoginEmail(email)
       setTab('login')
     } catch (error) { setFieldError(formatError(error)) }
   }
@@ -484,15 +487,15 @@ function AuthScreen({ isDemo, loading, onLogin, onRegister }: { isDemo: boolean;
     <div className="auth-card">
       <div className="auth-tabs"><button className={tab === 'login' ? 'is-active' : ''} onClick={() => { setTab('login'); setFieldError(null) }}>Войти</button><button className={tab === 'register' ? 'is-active' : ''} onClick={() => { setTab('register'); setFieldError(null) }}>Создать аккаунт</button></div>
       {fieldError && <p className="form-error" role="alert">{fieldError}</p>}
-      {tab === 'login' ? <form onSubmit={submitLogin}>
-        <label>Электронная почта<input name="email" type="email" autoComplete="username" required maxLength={254} /></label>
+      {tab === 'login' ? <form key="login" onSubmit={submitLogin} autoComplete="on">
+        <label>Электронная почта<input name="email" type="email" autoComplete="username" value={loginEmail} onChange={(event) => setLoginEmail(event.target.value)} required maxLength={254} /></label>
         <label>Пароль<input name="password" type="password" autoComplete="current-password" required minLength={5} /></label>
         <button className="primary-button" disabled={loading}>{loading ? 'Входим…' : 'Войти'}</button>
-      </form> : <form onSubmit={submitRegistration}>
-        <label>Имя<input name="name" autoComplete="name" required maxLength={50} /></label>
+      </form> : <form key="register" onSubmit={submitRegistration} autoComplete="on">
         <label>Электронная почта<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
-        <label>Пароль<input name="password" type="password" autoComplete="new-password" required minLength={5} /></label>
-        <label>Повторите пароль<input name="passwordConfirm" type="password" autoComplete="new-password" required minLength={5} /></label>
+        <label>Имя<input name="name" autoComplete="off" required maxLength={50} /></label>
+        <label>Пароль<input name="password" type="password" autoComplete="off" required minLength={5} /></label>
+        <label>Повторите пароль<input name="passwordConfirm" type="password" autoComplete="off" required minLength={5} /></label>
         <button className="primary-button" disabled={loading}>{loading ? 'Создаём…' : 'Создать аккаунт'}</button>
       </form>}
     </div>
