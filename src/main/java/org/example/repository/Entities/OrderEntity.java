@@ -17,6 +17,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -46,6 +47,7 @@ public class OrderEntity {
     private BigDecimal totalPrice;
 
     @NotNull
+    @Setter
     @Column(name = "status")
     @Enumerated(EnumType.STRING)
     private OrderStatus status;
