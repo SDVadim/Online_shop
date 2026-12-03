@@ -120,10 +120,9 @@ public class OrderService {
         return buildResponse(orderEntity, orderItemEntities);
     }
 
-    public void changeOrderStatus(String email,Long orderId, OrderStatus orderStatus) {
-        UserEntity user = userRepository.findByEmailForCartUpdate(email).orElseThrow(() ->
-            new ResourceNotFoundException("User does not exist"));
-        OrderEntity orderEntity = ordersRepository.findByUserIdAndId(user.getId(), orderId).orElseThrow(
+    @Transactional
+    public void changeOrderStatus(Long orderId, OrderStatus orderStatus) {
+        OrderEntity orderEntity = ordersRepository.findById(orderId).orElseThrow(
             () -> new ResourceNotFoundException("Order does not exist")
         );
         orderEntity.setStatus(orderStatus);
