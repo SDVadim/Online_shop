@@ -24,8 +24,7 @@ public class CartController {
 
     @GetMapping
     public ResponseEntity<CartResponse> findCart(
-        @AuthenticationPrincipal
-        UserDetails user
+        @AuthenticationPrincipal UserDetails user
     ) {
         CartResponse responses = cartService.findCart(user.getUsername());
         return ResponseEntity.status(HttpStatus.OK).body(responses);

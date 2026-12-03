@@ -27,6 +27,9 @@ public class SecurityConfig {
                     "/api/products/**",
                     "/api/categories/**"
                 ).hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT,
+                    "/api/orders/**"
+                ).hasRole("ADMIN")
 
                 .anyRequest().authenticated()
             )

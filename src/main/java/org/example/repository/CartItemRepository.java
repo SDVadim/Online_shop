@@ -1,6 +1,7 @@
 package org.example.repository;
 
 import org.example.repository.Entities.CartItemEntity;
+import org.example.repository.Entities.UserEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
@@ -14,4 +15,6 @@ public interface CartItemRepository extends JpaRepository<CartItemEntity, Long> 
     Optional<CartItemEntity> findCartEntitiesByUserIdAndProductId(Long userId, Long productId);
 
     void deleteAllByProductId(Long id);
+
+    Long user(UserEntity user);
 }

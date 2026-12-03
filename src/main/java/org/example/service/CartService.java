@@ -37,6 +37,7 @@ public class CartService {
         this.productRepository = productRepository;
     }
 
+
     private CartResponse buildCart(List<CartItemEntity> cartItemEntities) {
         List<CartItemsResponse> responses = cartItemEntities.stream()
             .map(cartItemsMapper::toResponse)
@@ -119,5 +120,10 @@ public class CartService {
             new ResourceNotFoundException("User does not exist"));
         cartItemRepository.deleteAllByUserId(user.getId());
         return buildCart(cartItemRepository.findCartEntitiesByUserId(user.getId()));
+    }
+
+    @Transactional
+    public List<CartItemEntity> getCartToOrder(Long userId) {
+        return cartItemRepository.findCartEntitiesByUserId(userId);
     }
 }
