@@ -7,7 +7,6 @@ import org.example.mapper.OrderMapper;
 import org.example.repository.Entities.CartItemEntity;
 import org.example.repository.Entities.OrderEntity;
 import org.example.repository.Entities.OrderEntity.OrderStatus;
-
 import org.example.repository.Entities.OrderItemEntity;
 import org.example.repository.Entities.UserEntity;
 import org.example.repository.OrderItemsRepository;
@@ -20,7 +19,6 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 
 @Service
